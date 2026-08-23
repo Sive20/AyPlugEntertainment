@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AY Plug Entertainment — Management, Events &amp; Plug Wurld Clothing</title>
+<link rel="icon" type="image/png" href="AyPlug.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#060504;
+    --ink-2:#0c0a07;
+    --ink-3:#111009;
+    --cream:#f3ecd9;
+    --cream-dim:#b8ae93;
+    --stone:#7c7460;
+    --gold:#cda256;
+    --gold-hi:#f2d99b;
+    --gold-deep:#7d5f2c;
+    --line:rgba(205,162,86,0.2);
+    --line-soft:rgba(205,162,86,0.1);
+    --card:#0e0c08;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{ background:var(--gold); color:var(--ink); }
+
+  /* site-wide fixed backdrop — the brand's own gold silk photograph, dimmed */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(180deg, rgba(6,5,4,0.72) 0%, rgba(6,5,4,0.60) 40%, rgba(6,5,4,0.78) 100%),
+      url("AyPlugEntertainment pic.png");
+    background-size:cover;
+    background-position:center center;
+    background-attachment:fixed;
+    opacity:0.72;
+  }
+
+  .serif{ font-family:'Cormorant Garamond', serif; font-style:italic; }
+  .display{
+    font-family:'Bebas Neue', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+  }
+  .gold-text{
+    background:linear-gradient(115deg, var(--gold-deep) 0%, var(--gold-hi) 35%, var(--gold) 55%, var(--gold-hi) 75%, var(--gold-deep) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  section{ position:relative; z-index:1; }
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  /* -------- utility -------- */
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.26em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:linear-gradient(90deg, var(--gold), transparent);
+    display:inline-block;
+  }
+
+  /* -------- nav -------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:24px 0;
+    transition:background .35s ease, border-color .35s ease, padding .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.solid{
+    background:rgba(6,5,4,0.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:16px 0;
+  }
+  nav{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; }
+  .logo-mark{ height:46px; width:auto; flex-shrink:0; transition:transform .3s ease; }
+  .logo:hover .logo-mark{ transform:scale(1.04); }
+  .nav-links{ display:flex; gap:38px; align-items:center; }
+  .nav-links a{
+    font-size:13px; letter-spacing:0.04em; color:var(--cream-dim);
+    position:relative; padding-bottom:4px;
+    transition:color .25s ease;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover{ color:var(--cream); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    border:1px solid var(--gold); padding:10px 22px; font-size:11.5px;
+    letter-spacing:0.1em; text-transform:uppercase; font-family:'JetBrains Mono',monospace;
+    color:var(--gold);
+    transition:background .25s ease, color .25s ease;
+  }
+  .nav-cta:hover{ background:var(--gold); color:var(--ink); }
+
+  /* -------- hero -------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:120px; padding-bottom:80px;
+    background:
+      radial-gradient(ellipse 1000px 640px at 80% 6%, rgba(205,162,86,0.14), transparent 62%),
+      radial-gradient(ellipse 700px 500px at 6% 90%, rgba(205,162,86,0.08), transparent 60%),
+      linear-gradient(180deg, rgba(6,5,4,0.78) 0%, rgba(10,9,8,0.68) 100%);
+    overflow:hidden;
+  }
+  .hero-emblem{
+    display:none;
+    filter:drop-shadow(0 0 60px rgba(205,162,86,0.15));
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:2; }
+  .hero h1{
+    font-family:'Bebas Neue', sans-serif;
+    text-transform:uppercase;
+    font-size:clamp(56px, 9.5vw, 138px);
+    line-height:0.86;
+    letter-spacing:0.01em;
+  }
+  .hero h1 .stroke{ -webkit-text-stroke:1.4px var(--cream); color:transparent; }
+  .hero-sub{
+    max-width:520px; margin-top:30px;
+    font-size:16px; line-height:1.65; color:var(--cream-dim);
+  }
+  .hero-sub em{ font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--gold-hi); font-size:1.05em; }
+  .hero-tags{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; border:1px solid var(--line); padding:9px 15px; color:var(--cream-dim);
+  }
+  .hero-cta-row{ display:flex; gap:20px; margin-top:46px; align-items:center; flex-wrap:wrap; }
+  .btn-primary{
+    background:linear-gradient(120deg, var(--gold-deep), var(--gold) 50%, var(--gold-hi));
+    color:var(--ink); padding:17px 32px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    display:inline-block; transition:transform .25s ease, filter .25s ease; font-weight:600;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); filter:brightness(1.12); }
+  .btn-ghost{
+    color:var(--cream); font-size:13px; letter-spacing:0.04em; display:flex; align-items:center; gap:10px;
+    border-bottom:1px solid var(--line); padding-bottom:3px;
+  }
+  .hero-scroll{
+    position:absolute; bottom:34px; left:32px; display:flex; align-items:center; gap:12px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.22em; color:var(--stone);
+  }
+  .hero-scroll .line{ width:1px; height:40px; background:linear-gradient(var(--gold), transparent); animation:scrollLine 2s infinite; }
+  @keyframes scrollLine{ 0%{opacity:0.15;} 50%{opacity:1;} 100%{opacity:0.15;} }
+
+  /* -------- marquee -------- */
+  .marquee-band{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:16px 0; overflow:hidden; background:rgba(12,10,7,0.84);
+  }
+  .marquee-track{
+    display:flex; gap:48px; white-space:nowrap; width:max-content;
+    animation:marquee 28s linear infinite;
+  }
+  @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  .marquee-track span{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cream-dim);
+    display:flex; align-items:center; gap:48px;
+  }
+  .marquee-track span::after{ content:"✦"; color:var(--gold); font-size:9px; }
+
+  /* -------- about -------- */
+  .about{ padding:150px 0 120px; }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:80px; align-items:start; }
+  .about h2{
+    font-family:'Bebas Neue', sans-serif; text-transform:uppercase;
+    font-size:clamp(34px, 4.4vw, 56px); line-height:1.03; margin-top:18px;
+  }
+  .about-copy{ padding-top:8px; }
+  .about-copy p{ font-size:16.5px; line-height:1.75; color:var(--cream-dim); margin-bottom:20px; }
+  .stat-row{ display:flex; gap:56px; margin-top:44px; flex-wrap:wrap; }
+  .stat b{ font-family:'Bebas Neue',sans-serif; font-size:44px; display:block; }
+  .stat span{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone); }
+
+  /* -------- services -------- */
+  .services{ padding:100px 0 140px; border-top:1px solid var(--line); }
+  .services-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:70px; flex-wrap:wrap; }
+  .services-head h2{ font-family:'Bebas Neue',sans-serif; text-transform:uppercase; font-size:clamp(32px,4.2vw,50px); max-width:600px; line-height:1.08; margin-top:16px; }
+  .services-head p{ max-width:340px; color:var(--cream-dim); font-size:15px; line-height:1.6; }
+  .service-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .service-card{
+    background:var(--ink); padding:40px 32px; min-height:270px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:background .3s ease;
+  }
+  .service-card:hover{ background:var(--ink-3); }
+  .service-card .mark{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gold); letter-spacing:0.1em; }
+  .service-card h3{ font-family:'Bebas Neue',sans-serif; font-size:24px; text-transform:uppercase; margin-top:60px; letter-spacing:0.01em; }
+  .service-card p{ margin-top:14px; color:var(--cream-dim); font-size:14.5px; line-height:1.6; }
+
+  /* -------- clothing section -------- */
+  .clothing{
+    position:relative;
+    padding:150px 0 0;
+    background:
+      radial-gradient(ellipse 1100px 560px at 18% 0%, rgba(205,162,86,0.16), transparent 62%),
+      linear-gradient(180deg, rgba(10,8,5,0.82) 0%, rgba(13,11,7,0.76) 55%, rgba(6,5,4,0.84) 100%);
+    overflow:hidden;
+  }
+  .clothing-emblem{
+    position:absolute; left:50%; top:20px; transform:translateX(-50%);
+    width:560px; max-width:70vw; height:auto; opacity:0.07; pointer-events:none;
+  }
+  .clothing-top{ text-align:center; margin-bottom:70px; position:relative; z-index:2; }
+  .clothing-top .eyebrow{ justify-content:center; }
+  .clothing-top .eyebrow::before{ display:none; }
+  .clothing-word{
+    font-family:'Bebas Neue', sans-serif; text-transform:uppercase;
+    font-size:clamp(64px, 12.5vw, 176px);
+    line-height:0.85; letter-spacing:0.01em; margin-top:18px; position:relative; display:inline-block;
+  }
+  .clothing-word .w2{ background:linear-gradient(115deg, var(--gold-deep), var(--gold-hi) 50%, var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .clothing-sub{ max-width:560px; margin:22px auto 0; color:var(--cream-dim); font-size:15.5px; line-height:1.7; }
+  .ig-pill{
+    display:inline-flex; align-items:center; gap:10px; margin-top:30px;
+    border:1px solid var(--gold); padding:12px 24px;
+    font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.05em; color:var(--gold-hi);
+    transition:background .25s ease, color .25s ease;
+  }
+  .ig-pill:hover{ background:var(--gold); color:var(--ink); }
+  .ig-pill svg{ width:16px; height:16px; }
+
+  .lookbook{
+    position:relative; z-index:2;
+    max-width:1240px; margin:0 auto; padding:0 32px 20px;
+    display:grid; grid-template-columns:repeat(12, 1fr); gap:20px;
+  }
+  .lb-item{
+    position:relative; overflow:hidden; background:var(--card);
+    border:1px solid var(--line);
+  }
+  .lb-item::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(205,162,86,0.25);
+  }
+  .lb-item img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); filter:saturate(0.92) contrast(1.05); }
+  .lb-item:hover img{ transform:scale(1.045); }
+  .lb-caption{
+    position:absolute; left:0; right:0; bottom:0; padding:16px 18px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.8), transparent);
+    display:flex; justify-content:space-between; align-items:flex-end;
+  }
+  .lb-caption .name{ font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--cream); }
+  .lb-caption .tag2{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--gold); }
+
+  .lb-1{ grid-column:1 / 6; grid-row:1 / 3; aspect-ratio:4/5; }
+  .lb-2{ grid-column:6 / 9; grid-row:1 / 2; aspect-ratio:1/1; }
+  .lb-3{ grid-column:9 / 13; grid-row:1 / 3; aspect-ratio:4/5; }
+  .lb-4{ grid-column:6 / 9; grid-row:2 / 3; aspect-ratio:1/1; }
+  .lb-5{ grid-column:1 / 13; grid-row:3 / 4; aspect-ratio:16/6; }
+
+  .clothing-foot{
+    position:relative; z-index:2; max-width:1240px; margin:60px auto 0; padding:34px 32px 60px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+    border-top:1px solid var(--line);
+  }
+  .clothing-foot p{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--stone); letter-spacing:0.05em; max-width:460px; line-height:1.6; }
+
+  /* -------- partners strip -------- */
+  .partners{ padding:90px 0; border-top:1px solid var(--line); text-align:center; }
+  .partners .eyebrow{ justify-content:center; margin-bottom:26px; }
+  .partners .eyebrow::before{ display:none; }
+  .partner-row{ display:flex; justify-content:center; gap:60px; flex-wrap:wrap; }
+  .partner-row div{ font-family:'Bebas Neue',sans-serif; font-size:23px; letter-spacing:0.03em; color:var(--stone); transition:color .25s ease; }
+  .partner-row div:hover{ color:var(--gold-hi); }
+
+  /* -------- contact -------- */
+  .contact{ padding:130px 0 100px; border-top:1px solid var(--line); }
+  .contact-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:80px; }
+  .contact h2{ font-family:'Bebas Neue',sans-serif; text-transform:uppercase; font-size:clamp(40px, 5.4vw, 68px); line-height:1.0; }
+  .contact-copy{ margin-top:22px; color:var(--cream-dim); font-size:16px; max-width:440px; line-height:1.7; }
+  .contact-email{
+    display:inline-block; margin-top:36px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600;
+    font-size:clamp(24px,3vw,32px); color:var(--gold-hi);
+    border-bottom:2px solid var(--gold); padding-bottom:6px;
+  }
+  .contact-links{ display:flex; flex-direction:column; gap:0; }
+  .clink{ display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .clink .l{ color:var(--cream-dim); font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .clink .r{ font-size:15px; }
+  .clink .r::after{ content:"↗"; margin-left:8px; color:var(--gold); }
+
+  footer{
+    padding:34px 0; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  footer p{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--stone); letter-spacing:0.05em; }
+
+  /* -------- responsive -------- */
+  @media (max-width: 880px){
+    .nav-links{ display:none; }
+    .about-grid, .contact-grid{ grid-template-columns:1fr; gap:40px; }
+    .service-grid{ grid-template-columns:1fr; }
+    .lb-1{ grid-column:1/13; grid-row:1/2; aspect-ratio:4/5; }
+    .lb-2{ grid-column:1/7; grid-row:2/3; aspect-ratio:1/1; }
+    .lb-4{ grid-column:7/13; grid-row:2/3; aspect-ratio:1/1; }
+    .lb-3{ grid-column:1/13; grid-row:3/4; aspect-ratio:4/5; }
+    .lb-5{ grid-column:1/13; grid-row:4/5; aspect-ratio:16/9; }
+  }
+  @media (max-width: 560px){
+    body::before{
+      background-image:
+        linear-gradient(180deg, rgba(6,5,4,0.48) 0%, rgba(6,5,4,0.38) 45%, rgba(6,5,4,0.62) 100%),
+        url("AyPlugEntertainment pic.png");
+      background-size:auto 100vh;
+      background-position:center top;
+      background-attachment:scroll;
+      opacity:0.9;
+    }
+    .hero{
+      background:
+        radial-gradient(ellipse 520px 420px at 80% 6%, rgba(205,162,86,0.12), transparent 62%),
+        linear-gradient(180deg, rgba(6,5,4,0.42) 0%, rgba(10,9,8,0.38) 100%);
+    }
+    .wrap{ padding:0 20px; }
+    .hero-scroll{ display:none; }
+    .hero-emblem{ opacity:0.25; width:280px; right:-90px; }
+  }
+
+  [data-reveal]{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  [data-reveal].in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">
+        <img class="logo-mark" src="AyPlug.webp" alt="AY Plug Entertainment">
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#clothing">Plug Wurld Clothing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="nav-cta">Book Us</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-emblem" src="AyPlugEntertainment pic.png" alt="" aria-hidden="true">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Cape Town → the world</div>
+    <h1>
+      MANAGEMENT<br>
+      <span class="stroke">FOR THE</span> <span class="gold-text">CULTURE</span>
+    </h1>
+    <p class="hero-sub">AY Plug Entertainment builds and runs the business behind artists, events, and brands — bookings, rollout, partnerships, and the paperwork nobody sees. Home of the Plug Wurld family and <em>Plug Wurld Clothing.</em></p>
+    <div class="hero-tags">
+      <span class="tag">Artist Management</span>
+      <span class="tag">Event Production</span>
+      <span class="tag">Brand &amp; Merch</span>
+      <span class="tag">Bookings</span>
+    </div>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-primary">Start a conversation</a>
+      <a href="#clothing" class="btn-ghost">Shop Plug Wurld →</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span class="line"></span> SCROLL</div>
+</section>
+
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>ARTIST MANAGEMENT</span><span>EVENT BOOKING</span><span>BRAND PARTNERSHIPS</span><span>TOUR PLANNING</span><span>PLUG WURLD CLOTHING</span><span>ARTIST MANAGEMENT</span><span>EVENT BOOKING</span><span>BRAND PARTNERSHIPS</span><span>TOUR PLANNING</span><span>PLUG WURLD CLOTHING</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div data-reveal>
+      <div class="eyebrow">Who we are</div>
+      <h2>We handle the business.<br><span class="gold-text">You handle the craft.</span></h2>
+    </div>
+    <div class="about-copy" data-reveal>
+      <p>AY Plug Entertainment is a South African management and entertainment company built around the artists, DJs, and creatives who make up the Plug Wurld family. We sit between the stage and the spreadsheet — negotiating bookings, planning rollouts, and building the kind of long-term brand partnerships that outlast a single hit.</p>
+      <p>What started as artist management has grown into a full ecosystem: live events, brand collaborations, and now Plug Wurld Clothing — a streetwear label born out of the same scene we manage talent in.</p>
+      <div class="stat-row">
+        <div class="stat"><b class="gold-text">10+</b><span>Years combined industry experience</span></div>
+        <div class="stat"><b class="gold-text">50+</b><span>Events &amp; shows produced</span></div>
+        <div class="stat"><b class="gold-text">02</b><span>Divisions — Entertainment &amp; Clothing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-head">
+      <div>
+        <div class="eyebrow">What we do</div>
+        <h2>One team, four ways we move the culture forward.</h2>
+      </div>
+      <p>From the first booking email to the merch drop, every division runs under one roof — so nothing gets lost in translation.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card" data-reveal>
+        <div class="mark">MGMT</div>
+        <div><h3>Artist Management</h3><p>Day-to-day career direction, deal negotiation, and long-term planning for the talent on our roster.</p></div>
+      </div>
+      <div class="service-card" data-reveal>
+        <div class="mark">LIVE</div>
+        <div><h3>Event Booking &amp; Production</h3><p>End-to-end show booking and production — from club nights to festival stages.</p></div>
+      </div>
+      <div class="service-card" data-reveal>
+        <div class="mark">PTNR</div>
+        <div><h3>Brand Partnerships</h3><p>Connecting artists and Plug Wurld with brands that actually fit the culture, not just the budget.</p></div>
+      </div>
+      <div class="service-card" data-reveal>
+        <div class="mark">MERCH</div>
+        <div><h3>Plug Wurld Clothing</h3><p>Our in-house streetwear label — designed, drip by drip, out of the same world we manage artists in.</p></div>
+      </div>
+      <div class="service-card" data-reveal>
+        <div class="mark">PR</div>
+        <div><h3>Press &amp; Rollout</h3><p>Release strategy, press outreach, and content planning that builds a moment, not just a post.</p></div>
+      </div>
+      <div class="service-card" data-reveal>
+        <div class="mark">CNSL</div>
+        <div><h3>Consulting</h3><p>Independent artists and small labels can plug into our network for one-off strategy sessions.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clothing" id="clothing">
+  <img class="clothing-emblem" src="AyPlug.webp" alt="" aria-hidden="true">
+  <div class="clothing-top wrap" data-reveal>
+    <div class="eyebrow">The house label</div>
+    <div class="clothing-word">PLUG <span class="w2">WURLD</span></div>
+    <p class="clothing-sub">Streetwear built out of the same scene we manage — oversized fits, hand-painted drip lettering, and a monochrome palette that moves from the studio to the street. Designed in South Africa, worn everywhere.</p>
+    <a href="https://www.instagram.com/plugwurldclothing" target="_blank" rel="noopener" class="ig-pill">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+      @plugwurldclothing
+    </a>
+  </div>
+
+  <div class="lookbook">
+    <div class="lb-item lb-1" data-reveal>
+      <img src="tee-plugwurld-front.jpg" alt="Plug Wurld white tee with hand-painted drip logo, front view">
+      <div class="lb-caption"><span class="name">Drip Tee — White</span><span class="tag2">IN STORE</span></div>
+    </div>
+    <div class="lb-item lb-2" data-reveal>
+      <img src="hoodie-set-front.jpg" alt="Plug Wurld navy hoodie and sweatpants set, front view">
+      <div class="lb-caption"><span class="name">PW Set — Denim Blue</span><span class="tag2">HOODIE + PANTS</span></div>
+    </div>
+    <div class="lb-item lb-3" data-reveal>
+      <img src="tee-pw-graphic.jpg" alt="Plug Wurld oversized tee with large PW graphic and panel seaming">
+      <div class="lb-caption"><span class="name">PW Panel Tee</span><span class="tag2">OVERSIZED FIT</span></div>
+    </div>
+    <div class="lb-item lb-4" data-reveal>
+      <img src="hoodie-set-side.jpg" alt="Plug Wurld navy hoodie and sweatpants set, side view">
+      <div class="lb-caption"><span class="name">PW Set</span><span class="tag2">DETAIL</span></div>
+    </div>
+    <div class="lb-item lb-5" data-reveal>
+      <img src="tee-drip-closeup.jpg" alt="Close up of the Plug Wurld hand-painted drip logo on the back of a tee">
+      <div class="lb-caption"><span class="name">The Drip Logo — Signature Print</span><span class="tag2">HAND-PAINTED TYPE</span></div>
+    </div>
+  </div>
+
+  <div class="clothing-foot">
+    <p>New drops and restocks are posted first on Instagram. DM @plugwurldclothing or reach out through AY Plug Entertainment for stockist and wholesale enquiries.</p>
+    <a href="https://www.instagram.com/plugwurldclothing" target="_blank" rel="noopener" class="btn-primary">Follow the drops</a>
+  </div>
+</section>
+
+<section class="partners">
+  <div class="wrap">
+    <div class="eyebrow">Family &amp; divisions</div>
+    <div class="partner-row">
+      <div>AY PLUG ENTERTAINMENT</div>
+      <div>PLUG WURLD CLOTHING</div>
+      <div>PLUG WURLD RECORDS</div>
+      <div>PLUG WURLD EVENTS</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div data-reveal>
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's build<br><span class="gold-text">something loud.</span></h2>
+      <p class="contact-copy">Booking an artist, planning an event, or want to stock Plug Wurld Clothing? Tell us what you're working on and we'll get back to you within two business days.</p>
+      <a href="mailto:info@ayplugentertainment.co.za" class="contact-email">info@ayplugentertainment.co.za</a>
+    </div>
+    <div class="contact-links" data-reveal>
+      <div class="clink"><span class="l">Bookings</span><a class="r" href="mailto:bookings@ayplugentertainment.co.za">bookings@ayplugentertainment.co.za</a></div>
+      <div class="clink"><span class="l">Entertainment · Instagram</span><a class="r" href="https://www.instagram.com/ayplugentertainment" target="_blank" rel="noopener">@ayplugentertainment</a></div>
+      <div class="clink"><span class="l">Clothing · Instagram</span><a class="r" href="https://www.instagram.com/plugwurldclothing" target="_blank" rel="noopener">@plugwurldclothing</a></div>
+      <div class="clink"><span class="l">Based in</span><span class="r">South Africa</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:14px;">
+    <p>© 2026 AY PLUG ENTERTAINMENT. ALL RIGHTS RESERVED.</p>
+    <p>PLUG WURLD CLOTHING IS A DIVISION OF AY PLUG ENTERTAINMENT</p>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('solid', window.scrollY > 40));
+
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.marquee-track, .hero-scroll .line').forEach(el => el.style.animation = 'none');
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
